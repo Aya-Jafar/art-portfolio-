@@ -1,0 +1,133 @@
+:root {
+  --bg: #000000;
+  --surface: #221f19;
+  --line: #3a352c;
+  --text: #ede6d8;
+  --text-soft: #d8d0c0;
+  --text-muted: #a9a090;
+  --gold: #e3b860;
+  --gold-light: #f4d693;
+  /* Text on gold buttons, and the colour of veils laid over paintings (as r, g, b) */
+  --on-gold: #000000;
+  --veil-rgb: 0, 0, 0;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', system-ui, sans-serif;
+  --max: 1280px;
+  --gutter: 24px;
+}
+
+/* Light theme: warm paper instead of black. Gold is darker so text stays readable. */
+html[data-theme='light'] {
+  --bg: #f6f0e4;
+  --surface: #e8dfcc;
+  --line: #d5cab4;
+  --text: #1c1a16;
+  --text-soft: #3e382f;
+  --text-muted: #6b6253;
+  --gold: #8a5d0f;
+  --gold-light: #a87418;
+  --on-gold: #ffffff;
+  --veil-rgb: 246, 240, 228;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keeps menu links from landing a section under the sticky header */
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--gold);
+}
+
+a:hover {
+  color: var(--gold-light);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.serif {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Arabic: Arabic fonts, no letter-spacing or italics, mirrored arrows */
+html[dir='rtl'] {
+  /* One modern Arabic sans-serif (close to Apple's SF Arabic) for everything */
+  --serif: 'Noto Sans Arabic', 'SF Arabic', 'Geeza Pro', sans-serif;
+  --sans: 'Noto Sans Arabic', 'SF Arabic', 'Geeza Pro', sans-serif;
+}
+
+/* Arabic headings a little bolder */
+html[dir='rtl'] .serif {
+  font-weight: 600;
+}
+
+html[dir='rtl'] body *:not(.lang-switch) {
+  letter-spacing: 0 !important;
+}
+
+html[dir='rtl'] em {
+  font-style: normal;
+}
+
+html[dir='rtl'] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* Scroll-in animation used by the v-reveal directive (app/plugins/reveal.client.ts) */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

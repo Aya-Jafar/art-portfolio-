@@ -1,0 +1,4 @@
+# Netlify settings, used if the site is ever connected to Netlify through Git.
+[build]
+  command = "npm run generate"
+  publish = ".output/public"
