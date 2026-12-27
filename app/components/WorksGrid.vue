@@ -32,7 +32,7 @@ const openIndex = useLightbox()
     <ul class="grid">
       <li v-for="(art, i) in shown" :key="art.slug" v-reveal="(i % 3) * 120">
         <button type="button" class="tile" :aria-label="`${t.works.view}: ${art.title}`" @click="openIndex = i">
-          <img :src="imageSrc(art.slug)" :alt="art.alt" loading="lazy">
+          <img :src="imageSrc(art.slug)" :alt="art.alt" :width="art.w" :height="art.h" loading="lazy">
         </button>
       </li>
     </ul>
